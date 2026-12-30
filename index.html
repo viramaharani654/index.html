@@ -3,252 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Berkah Jaya — Katalog & Harga Paket Mezzanine</title>
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
-      --accent: #f59e0b;
-      --wa: #16a34a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-    }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: #fff; border-bottom: 1px solid var(--line);
-    }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 0; gap: 12px;
-    }
-    .brand h1 { margin: 0; font-size: 20px; }
-    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
-    .btn {
-      border: 0; border-radius: 10px; padding: 10px 14px;
-      font-weight: 600; font-size: 14px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-dark { background: var(--ink); color: #fff; }
-    .btn-dark:hover { opacity: .92; }
-    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn-light:hover { background: #f1f5f9; }
-    .btn-wa { background: var(--wa); color: #fff; width: 100%; justify-content: center; padding: 12px; }
-    .badge-count {
-      background: var(--accent); color: #0f172a;
-      border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 800;
-    }
-    .hero { text-align: center; max-width: 680px; margin: 32px auto 20px; }
-    .pill {
-      display: inline-block; background: #fef3c7; color: #92400e;
-      font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px;
-    }
-    .hero h2 { margin: 10px 0 6px; font-size: 30px; }
-    .hero p { margin: 0; color: var(--muted); font-size: 14px; }
-    .filters {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
-      margin: 20px 0 24px;
-    }
-    .filter-btn {
-      background: #fff; color: #334155; border: 1px solid var(--line);
-      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .filter-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px; padding-bottom: 48px;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
-      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
-    }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,.08); border-color: var(--accent); }
-    .thumb { position: relative; height: 180px; background: #e2e8f0; }
-    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .tag {
-      position: absolute; top: 10px; left: 10px;
-      background: var(--accent); color: #0f172a;
-      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    }
-    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-    .cat { font-size: 12px; color: var(--muted); }
-    .card h3 { margin: 4px 0 6px; font-size: 16px; }
-    .desc { margin: 0 0 14px; font-size: 13px; color: #475569; line-height: 1.45; flex: 1; }
-    .card-foot {
-      border-top: 1px solid #f1f5f9; padding-top: 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .price { font-size: 17px; font-weight: 800; }
-    .unit { font-size: 12px; color: var(--muted); }
-
-    /* Halaman Detail Penuh */
-    #detail-view { display: none; padding: 24px 0 56px; }
-    #detail-view.active { display: block; }
-    .back-bar { margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
-    .detail-layout {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px;
-    }
-    .detail-photo { border-radius: 14px; overflow: hidden; background: #e2e8f0; min-height: 260px; position: relative; }
-    .detail-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .detail-info h2 { margin: 6px 0 8px; font-size: 26px; line-height: 1.2; }
-    .detail-price { font-size: 24px; font-weight: 800; margin-bottom: 12px; }
-    .spec-box {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px 16px; margin: 16px 0;
-    }
-    .spec-box ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; color: #334155; }
-    .spec-box li { margin-bottom: 6px; }
-    .payment-note {
-      background: #fffbeb; border: 1px solid #fde68a; color: #78350f;
-      border-radius: 12px; padding: 12px 14px; font-size: 13px; margin-bottom: 18px;
-    }
-    .detail-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .qty-box { display: flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; }
-    .qty-box button { width: 38px; height: 40px; border: 0; background: transparent; font-weight: 700; cursor: pointer; font-size: 16px; }
-    .qty-box input { width: 58px; text-align: center; border: 0; font-weight: 700; font-size: 14px; }
-
-    /* Drawer Keranjang */
-    .backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,.5);
-      display: none; z-index: 40;
-    }
-    .backdrop.open { display: block; }
-    .drawer {
-      position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 420px;
-      background: #fff; z-index: 50; box-shadow: -12px 0 32px rgba(15,23,42,.18);
-      transform: translateX(100%); transition: transform .25s ease;
-      display: flex; flex-direction: column;
-    }
-    .drawer.open { transform: translateX(0); }
-    .drawer-head { padding: 16px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
-    .cart-row { border: 1px solid var(--line); background: #f8fafc; border-radius: 12px; padding: 12px; }
-    .cart-row-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; }
-    .cart-row-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
-    .drawer-foot { padding: 16px; border-top: 1px solid var(--line); background: #f8fafc; }
-    .drawer-foot input {
-      width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 10px;
-      font-size: 13px; margin: 6px 0 12px;
-    }
-    .toast {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px;
-      font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 60;
-    }
-    .toast.show { opacity: 1; }
-  </style>
+  <title>Katalog & Daftar Harga Paket Mezzanine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
-<body>
-  <header>
-    <div class="wrap nav">
-      <div class="brand" onclick="showCatalog()" style="cursor:pointer;">
-        <h1 id="brand-name">Berkah Jaya</h1>
-        <p>Daftar Harga &amp; Estimasi Paket Mezzanine</p>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900 tracking-tight" id="brand-name">Berkah Jaya</h1>
+        <p class="text-xs text-slate-500">Daftar Harga & Estimasi Paket Mezzanine</p>
       </div>
-      <button class="btn btn-dark" onclick="toggleCart()">
+      <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl font-medium text-sm transition shadow-sm">
+        <i class="fa-solid fa-cart-shopping"></i>
         <span>Keranjang</span>
-        <span class="badge-count" id="cart-badge">0</span>
+        <span id="cart-badge" class="bg-amber-500 text-slate-950 font-bold text-xs px-2 py-0.5 rounded-full">0</span>
       </button>
     </div>
   </header>
 
-  <!-- Halaman Katalog -->
-  <main class="wrap" id="catalog-view">
-    <section class="hero">
-      <span class="pill">Transparan &amp; Siap Pasang</span>
-      <h2>Pilih Paket Mezzanine Anda</h2>
-      <p>Klik paket untuk membuka halaman detail penuh, atur luas (m²), masukkan ke keranjang, lalu kirim estimasi ke WhatsApp.</p>
+  <!-- Hero & Filter -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <section class="mb-8 text-center max-w-2xl mx-auto">
+      <span class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        Transparan & Siap Pasang
+      </span>
+      <h2 class="text-3xl font-bold text-slate-900 mb-2">Pilih Paket Mezzanine Anda</h2>
+      <p class="text-slate-600 text-sm">
+        Klik paket untuk melihat detail spesifikasi, atur jumlah/luas (m²), masukkan ke keranjang, lalu kirim rincian estimasi langsung ke WhatsApp kami.
+      </p>
     </section>
 
-    <div class="filters" id="category-filters"></div>
-    <div class="grid" id="product-grid"></div>
+    <!-- Filter Kategori -->
+    <div id="category-filters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+
+    <!-- Grid Produk -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
-  <!-- Halaman Detail Penuh -->
-  <section class="wrap" id="detail-view">
-    <div class="back-bar">
-      <button class="btn btn-light" onclick="showCatalog()">← Kembali ke Katalog</button>
-      <span class="cat" id="detail-breadcrumb"></span>
-    </div>
-
-    <div class="detail-layout">
-      <div class="detail-photo">
-        <img id="detail-img" src="" alt="" />
-        <span class="tag" id="detail-badge" style="display:none;"></span>
+  <!-- Modal Detail Paket -->
+  <div id="detail-overlay" onclick="closeDetail()" class="fixed inset-0 bg-slate-900/60 z-40 hidden flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="relative h-56 bg-slate-200 shrink-0">
+        <img id="detail-image" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeDetail()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-slate-800 flex items-center justify-center shadow">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="detail-badge" class="hidden absolute top-3 left-3 bg-amber-400 text-slate-950 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm"></span>
       </div>
 
-      <div class="detail-info">
-        <span class="cat" id="detail-cat"></span>
-        <h2 id="detail-name"></h2>
-        <div class="detail-price">
-          <span id="detail-price"></span> <span class="unit" id="detail-unit"></span>
-        </div>
-        <p id="detail-desc" style="color:#475569;font-size:15px;line-height:1.6;margin:0;"></p>
-
-        <div class="spec-box">
-          <strong style="font-size:12px;text-transform:uppercase;color:#334155;">Spesifikasi &amp; Termasuk di Paket:</strong>
-          <ul id="detail-specs"></ul>
+      <div class="p-5 overflow-y-auto flex-1">
+        <span id="detail-category" class="text-xs font-medium text-slate-500"></span>
+        <h3 id="detail-name" class="text-xl font-bold text-slate-900 mt-1"></h3>
+        <div class="mt-2 flex items-baseline gap-1">
+          <span id="detail-price" class="text-2xl font-bold text-slate-900"></span>
+          <span id="detail-unit" class="text-sm text-slate-500"></span>
         </div>
 
-        <div class="payment-note">
-          <strong>Skema Pembayaran:</strong> Tersedia konsultasi termin bertahap / opsi tanpa DP (menyesuaikan survei &amp; kesepakatan proyek).
-        </div>
+        <p id="detail-description" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
 
-        <div class="detail-actions">
-          <div class="qty-box">
-            <button onclick="stepDetailQty(-1)">-</button>
-            <input id="detail-qty" type="number" min="1" value="1" />
-            <button onclick="stepDetailQty(1)">+</button>
-          </div>
-          <button class="btn btn-dark" style="flex:1;justify-content:center;padding:12px 16px;" onclick="addDetailToCart()">
-            + Masukkan ke Keranjang
-          </button>
+        <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wide mb-2">Yang Termasuk di Paket Ini:</h4>
+          <ul id="detail-specs" class="space-y-1.5 text-sm text-slate-700"></ul>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Drawer Keranjang -->
-  <div class="backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
-  <aside class="drawer" id="cart-drawer">
-    <div class="drawer-head">
-      <strong style="font-size:16px;">Keranjang Estimasi</strong>
-      <button class="filter-btn" onclick="toggleCart()">Tutup</button>
-    </div>
-    <div class="drawer-items" id="cart-items"></div>
-    <div class="drawer-foot">
-      <label for="customer-note" style="font-size:12px;color:#475569;font-weight:600;">Catatan / Lokasi Proyek</label>
-      <input id="customer-note" type="text" placeholder="Contoh: Cikarang / Bekasi, ukuran 3x3 m" />
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <span style="font-size:13px;color:#475569;">Estimasi Total</span>
-        <strong id="cart-total" style="font-size:18px;">Rp 0</strong>
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center gap-3 shrink-0">
+        <div class="flex items-center border border-slate-300 rounded-xl bg-white">
+          <button onclick="changeDetailQty(-1)" class="px-3 py-2 text-sm font-bold hover:bg-slate-100 rounded-l-xl">-</button>
+          <input id="detail-qty" type="number" min="1" value="1" class="w-12 text-center text-sm font-semibold focus:outline-none" />
+          <button onclick="changeDetailQty(1)" class="px-3 py-2 text-sm font-bold hover:bg-slate-100 rounded-r-xl">+</button>
+        </div>
+        <button onclick="addDetailToCart()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center gap-2 transition">
+          <i class="fa-solid fa-cart-plus"></i>
+          <span>Tambah ke Keranjang</span>
+        </button>
       </div>
-      <button class="btn btn-wa" onclick="checkoutWhatsApp()">Pesan / Konsultasi via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Overlay Keranjang -->
+  <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-900/50 z-40 hidden transition-opacity"></div>
+
+  <!-- Sidebar Keranjang -->
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <h3 class="text-lg font-bold text-slate-900">Keranjang Estimasi</h3>
+      <button onclick="toggleCart()" class="text-slate-400 hover:text-slate-700 p-2 rounded-lg">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <div class="p-5 border-t border-slate-200 bg-slate-50">
+      <div class="mb-3">
+        <label class="block text-xs font-medium text-slate-600 mb-1">Catatan / Lokasi Proyek (Opsional)</label>
+        <input id="customer-note" type="text" placeholder="Contoh: Rumah di Bekasi, ukuran 3x3 m" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900" />
+      </div>
+      <div class="flex items-center justify-between mb-4">
+        <span class="text-sm text-slate-600">Estimasi Total</span>
+        <span id="cart-total" class="text-xl font-bold text-slate-900">Rp 0</span>
+      </div>
+      <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+        <i class="fa-brands fa-whatsapp text-lg"></i>
+        <span>Pesan / Konsultasi via WhatsApp</span>
+      </button>
     </div>
   </aside>
 
-  <div class="toast" id="toast">Ditambahkan ke keranjang</div>
+  <!-- Notifikasi Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+    Ditambahkan ke keranjang
+  </div>
+
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500">
+      &copy; <span id="year"></span> <span id="footer-brand">Berkah Jaya</span>. Harga dapat berubah sesuai kondisi lapangan dan survei lokasi.
+    </div>
+  </footer>
 
   <script>
+    // =====================================================
+    // PENGATURAN MUDAH (UBAH BAGIAN INI SESUAI KEBUTUHAN)
+    // =====================================================
     const STORE_CONFIG = {
       name: "Berkah Jaya",
-      whatsapp: "6282130592290"
+      whatsapp: "6282130592290" // Format 628xxx (tanpa +, spasi, atau -)
     };
-
-    function svgThumb(label, bg) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="100%" height="100%" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="36" font-weight="700">${label}</text></svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
 
     const PRODUCTS = [
       {
@@ -258,9 +142,15 @@
         unit: "m²",
         price: 1650000,
         badge: "Terlaris",
-        image: svgThumb("Hollow + Multiplek", "#1e293b"),
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
         description: "Rangka besi hollow 40x80 & 40x40, lantai multiplek 18mm + finishing cat dasar.",
-        specs: ["Rangka besi hollow 40x80 & 40x40", "Alas lantai multiplek 18mm", "Finishing cat dasar anti karat", "Termasuk pemasangan"]
+        specs: [
+          "Rangka utama besi hollow 40x80 & 40x40",
+          "Alas lantai multiplek 18mm kokoh",
+          "Finishing cat dasar anti karat",
+          "Sudah termasuk jasa pemasangan",
+          "Gratis survei & konsultasi ukuran"
+        ]
       },
       {
         id: "mzn-standar",
@@ -269,9 +159,15 @@
         unit: "m²",
         price: 2150000,
         badge: "Rekomendasi",
-        image: svgThumb("WF / Kanal C + GRC", "#0f766e"),
-        description: "Struktur baja kokoh, lantai GRC board 15mm / kalsifloor, minim getar.",
-        specs: ["Struktur baja WF / Kanal C", "Lantai GRC board 15mm / kalsifloor", "Konstruksi minim getar", "Termasuk pemasangan"]
+        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+        description: "Struktur baja kokoh, lantai GRC board 15mm / kalsifloor, lebih tahan lama dan minim getar.",
+        specs: [
+          "Struktur utama baja WF / Kanal C",
+          "Alas lantai GRC board 15mm / Kalsifloor",
+          "Konstruksi kaku dan minim getar",
+          "Finishing cat anti karat rapi",
+          "Sudah termasuk jasa pemasangan"
+        ]
       },
       {
         id: "mzn-kayu",
@@ -280,20 +176,31 @@
         unit: "m²",
         price: 2650000,
         badge: "Premium",
-        image: svgThumb("Industrial Kayu", "#78350f"),
-        description: "Rangka baja ekspos finishing doff, lantai parket/kayu solid.",
-        specs: ["Rangka ekspos hitam doff", "Lantai kayu / parket", "Las rapi & presisi", "Termasuk pemasangan"]
+        image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80",
+        description: "Rangka baja ekspos finishing doff, lantai parket/kayu solid, estetika modern industrial.",
+        specs: [
+          "Rangka baja ekspos finishing hitam doff",
+          "Lantai parket / kayu solid motif hangat",
+          "Cocok untuk kamar, ruang kerja, atau kafe",
+          "Sambungan las halus & rapi",
+          "Sudah termasuk jasa pemasangan"
+        ]
       },
       {
         id: "tangga-lurus",
-        name: "Tangga Besi Lurus",
+        name: "Tangga Besi Lurus (Rangka Hollow + Pijakan Kayu)",
         category: "Tangga & Railing",
         unit: "unit",
         price: 4500000,
         badge: "",
-        image: svgThumb("Tangga Besi", "#334155"),
-        description: "Tinggi maksimal 3 meter, lebar 70-80 cm, sudah termasuk pasang.",
-        specs: ["Tinggi maks 3 m", "Lebar 70-80 cm", "Rangka hollow + pijakan kayu"]
+        image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
+        description: "Tinggi maksimal 3 meter, lebar 70-80 cm, sudah termasuk pemasangan.",
+        specs: [
+          "Tinggi maksimal 3 meter",
+          "Lebar tangga 70 - 80 cm",
+          "Rangka hollow kuat + pijakan kayu",
+          "Finishing cat anti karat"
+        ]
       },
       {
         id: "railing-besi",
@@ -302,9 +209,14 @@
         unit: "m¹",
         price: 450000,
         badge: "",
-        image: svgThumb("Railing 90cm", "#475569"),
-        description: "Tinggi 90 cm, desain minimalis, cat anti karat.",
-        specs: ["Tinggi 90 cm", "Desain vertikal/horizontal", "Cat anti karat"]
+        image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80",
+        description: "Tinggi 90 cm, desain garis vertikal/horizontal minimalis, cat anti karat.",
+        specs: [
+          "Tinggi standar pengaman 90 cm",
+          "Desain garis vertikal atau horizontal",
+          "Finishing cat anti karat",
+          "Pemasangan kokoh & presisi"
+        ]
       },
       {
         id: "finishing-vinyl",
@@ -313,195 +225,262 @@
         unit: "m²",
         price: 220000,
         badge: "",
-        image: svgThumb("Vinyl / SPC", "#92400e"),
-        description: "Motif kayu hangat, tahan air, mudah dibersihkan.",
-        specs: ["Tahan air", "Pilihan motif kayu", "Termasuk pasang"]
+        image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80",
+        description: "Tersedia berbagai motif kayu hangat, tahan air, dan mudah dibersihkan.",
+        specs: [
+          "Pilihan motif kayu modern",
+          "Permukaan tahan air & mudah dibersihkan",
+          "Sudah termasuk pemasangan rapi"
+        ]
       }
     ];
+    // =====================================================
 
     let activeCategory = "Semua";
     let activeDetailId = null;
-    let cart = [];
+    let cart = JSON.parse(localStorage.getItem("mezzanine_cart") || "[]");
 
-    try {
-      cart = JSON.parse(localStorage.getItem("mezzanine_cart") || "[]");
-      if (!Array.isArray(cart)) cart = [];
-    } catch (_) {
-      cart = [];
+    document.getElementById("brand-name").textContent = STORE_CONFIG.name;
+    document.getElementById("footer-brand").textContent = STORE_CONFIG.name;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function formatRupiah(num) {
+      return "Rp " + num.toLocaleString("id-ID");
     }
 
-    function rupiah(n) {
-      return "Rp " + Number(n || 0).toLocaleString("id-ID");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 1800);
+    function saveCart() {
+      localStorage.setItem("mezzanine_cart", JSON.stringify(cart));
+      renderCart();
     }
 
     function renderFilters() {
-      const cats = ["Semua", ...new Set(PRODUCTS.map(p => p.category))];
-      document.getElementById("category-filters").innerHTML = cats.map(c =>
-        `<button class="filter-btn ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
-      ).join("");
+      const categories = ["Semua", ...new Set(PRODUCTS.map(p => p.category))];
+      const container = document.getElementById("category-filters");
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button onclick="setCategory('${cat}')" class="px-4 py-2 rounded-full text-sm font-medium transition ${
+            isActive
+              ? "bg-slate-900 text-white shadow-sm"
+              : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100"
+          }">${cat}</button>
+        `;
+      }).join("");
     }
 
-    function setCategory(c) {
-      activeCategory = c;
+    function setCategory(cat) {
+      activeCategory = cat;
       renderFilters();
       renderProducts();
     }
 
     function renderProducts() {
-      const list = activeCategory === "Semua" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeCategory);
-      document.getElementById("product-grid").innerHTML = list.map(p => `
-        <article class="card" onclick="openDetailPage('${p.id}')">
-          <div class="thumb">
-            <img src="${p.image}" alt="${p.name}" />
-            ${p.badge ? `<span class="tag">${p.badge}</span>` : ""}
+      const grid = document.getElementById("product-grid");
+      const filtered = activeCategory === "Semua"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(p => `
+        <article onclick="openDetail('${p.id}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col group">
+          <div class="relative h-48 bg-slate-200 overflow-hidden">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+            ${p.badge ? `<span class="absolute top-3 left-3 bg-amber-400 text-slate-950 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">${p.badge}</span>` : ""}
           </div>
-          <div class="card-body">
-            <span class="cat">${p.category}</span>
-            <h3>${p.name}</h3>
-            <p class="desc">${p.description}</p>
-            <div class="card-foot">
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-xs font-medium text-slate-500 mb-1">${p.category}</span>
+            <h3 class="text-base font-bold text-slate-900 mb-2 group-hover:text-amber-700 transition">${p.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">${p.description}</p>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
               <div>
-                <div class="price">${rupiah(p.price)}</div>
-                <div class="unit">per ${p.unit}</div>
+                <div class="text-lg font-bold text-slate-900">${formatRupiah(p.price)}</div>
+                <div class="text-xs text-slate-500">per ${p.unit}</div>
               </div>
-              <button class="btn btn-dark" onclick="event.stopPropagation(); addToCart('${p.id}', 1)">+ Tambah</button>
+              <button onclick="event.stopPropagation(); addToCart('${p.id}', 1)" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+                <i class="fa-solid fa-plus text-xs"></i>
+                <span>Tambah</span>
+              </button>
             </div>
           </div>
         </article>
       `).join("");
     }
 
-    function openDetailPage(id) {
-      const p = PRODUCTS.find(x => x.id === id);
+    function openDetail(productId) {
+      const p = PRODUCTS.find(item => item.id === productId);
       if (!p) return;
-      activeDetailId = id;
+      activeDetailId = productId;
 
-      document.getElementById("detail-img").src = p.image;
-      document.getElementById("detail-breadcrumb").textContent = `${p.category} / ${p.name}`;
-      document.getElementById("detail-cat").textContent = p.category;
+      document.getElementById("detail-image").src = p.image;
+      document.getElementById("detail-image").alt = p.name;
+      document.getElementById("detail-category").textContent = p.category;
       document.getElementById("detail-name").textContent = p.name;
-      document.getElementById("detail-price").textContent = rupiah(p.price);
-      document.getElementById("detail-unit").textContent = "/ " + p.unit;
-      document.getElementById("detail-desc").textContent = p.description;
+      document.getElementById("detail-price").textContent = formatRupiah(p.price);
+      document.getElementById("detail-unit").textContent = `/ ${p.unit}`;
+      document.getElementById("detail-description").textContent = p.description;
       document.getElementById("detail-qty").value = 1;
-      document.getElementById("detail-specs").innerHTML = (p.specs || []).map(s => `<li>${s}</li>`).join("");
 
-      const badge = document.getElementById("detail-badge");
+      const badgeEl = document.getElementById("detail-badge");
       if (p.badge) {
-        badge.textContent = p.badge;
-        badge.style.display = "inline-block";
+        badgeEl.textContent = p.badge;
+        badgeEl.classList.remove("hidden");
       } else {
-        badge.style.display = "none";
+        badgeEl.classList.add("hidden");
       }
 
-      document.getElementById("catalog-view").style.display = "none";
-      document.getElementById("detail-view").classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const specsEl = document.getElementById("detail-specs");
+      specsEl.innerHTML = (p.specs || []).map(s => `
+        <li class="flex items-start gap-2">
+          <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-xs"></i>
+          <span>${s}</span>
+        </li>
+      `).join("");
+
+      document.getElementById("detail-overlay").classList.remove("hidden");
     }
 
-    function showCatalog() {
+    function closeDetail() {
+      document.getElementById("detail-overlay").classList.add("hidden");
       activeDetailId = null;
-      document.getElementById("detail-view").classList.remove("active");
-      document.getElementById("catalog-view").style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function stepDetailQty(d) {
-      const inp = document.getElementById("detail-qty");
-      inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + d);
+    function changeDetailQty(delta) {
+      const input = document.getElementById("detail-qty");
+      let val = parseInt(input.value || "1", 10) + delta;
+      if (val < 1) val = 1;
+      input.value = val;
     }
 
     function addDetailToCart() {
       if (!activeDetailId) return;
-      const qty = Math.max(1, parseInt(document.getElementById("detail-qty").value, 10) || 1);
+      const qty = Math.max(1, parseInt(document.getElementById("detail-qty").value || "1", 10));
       addToCart(activeDetailId, qty);
+      closeDetail();
     }
 
-    function addToCart(id, qty) {
-      const found = cart.find(i => i.id === id);
-      if (found) found.qty += qty;
-      else cart.push({ id, qty });
-      try { localStorage.setItem("mezzanine_cart", JSON.stringify(cart)); } catch (_) {}
-      renderCart();
-      showToast("Ditambahkan ke keranjang");
+    function addToCart(productId, qty = 1) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: productId, qty: qty });
+      }
+      saveCart();
+      showToast("Paket ditambahkan ke keranjang");
     }
 
-    function updateCartQty(id, d) {
-      const found = cart.find(i => i.id === id);
-      if (!found) return;
-      found.qty += d;
-      if (found.qty <= 0) cart = cart.filter(i => i.id !== id);
-      try { localStorage.setItem("mezzanine_cart", JSON.stringify(cart)); } catch (_) {}
-      renderCart();
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      saveCart();
+    }
+
+    function removeItem(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      saveCart();
     }
 
     function renderCart() {
-      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("cart-badge").textContent = totalQty;
+      const badge = document.getElementById("cart-badge");
+      const itemsContainer = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total");
 
-      if (!cart.length) {
-        document.getElementById("cart-items").innerHTML = `<p style="color:#64748b;font-size:13px;text-align:center;margin-top:32px;">Keranjang masih kosong.</p>`;
-        document.getElementById("cart-total").textContent = rupiah(0);
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      badge.textContent = totalQty;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 text-slate-400">
+            <i class="fa-solid fa-cart-shopping text-4xl mb-3 opacity-40"></i>
+            <p class="text-sm font-medium text-slate-600">Keranjang masih kosong</p>
+            <p class="text-xs mt-1">Pilih paket mezzanine untuk mulai menghitung estimasi.</p>
+          </div>
+        `;
+        totalEl.textContent = formatRupiah(0);
         return;
       }
 
-      let grand = 0;
-      document.getElementById("cart-items").innerHTML = cart.map(item => {
-        const p = PRODUCTS.find(x => x.id === item.id);
-        if (!p) return "";
-        const sub = p.price * item.qty;
-        grand += sub;
+      let grandTotal = 0;
+      itemsContainer.innerHTML = cart.map(item => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return "";
+        const subtotal = product.price * item.qty;
+        grandTotal += subtotal;
         return `
-          <div class="cart-row">
-            <div class="cart-row-top">
-              <span>${p.name}</span>
-              <button class="filter-btn" style="padding:2px 8px;" onclick="updateCartQty('${p.id}', -${item.qty})">Hapus</button>
-            </div>
-            <div class="unit">${rupiah(p.price)} / ${p.unit}</div>
-            <div class="cart-row-foot">
-              <div class="qty-box">
-                <button onclick="updateCartQty('${p.id}', -1)">-</button>
-                <input type="text" readonly value="${item.qty} ${p.unit}" style="width:68px;" />
-                <button onclick="updateCartQty('${p.id}', 1)">+</button>
+          <div class="flex gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+            <img src="${product.image}" alt="${product.name}" class="w-16 h-16 rounded-lg object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="text-sm font-semibold text-slate-900 leading-tight">${product.name}</h4>
+                <button onclick="removeItem('${product.id}')" class="text-slate-400 hover:text-red-500 text-xs">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
               </div>
-              <strong>${rupiah(sub)}</strong>
+              <div class="text-xs text-slate-500 mt-0.5">${formatRupiah(product.price)} / ${product.unit}</div>
+              <div class="flex items-center justify-between mt-2">
+                <div class="flex items-center gap-2">
+                  <button onclick="updateQty('${product.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold">-</button>
+                  <span class="text-xs font-semibold min-w-[36px] text-center">${item.qty} ${product.unit}</span>
+                  <button onclick="updateQty('${product.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold">+</button>
+                </div>
+                <div class="text-sm font-bold text-slate-900">${formatRupiah(subtotal)}</div>
+              </div>
             </div>
           </div>
         `;
       }).join("");
-      document.getElementById("cart-total").textContent = rupiah(grand);
+
+      totalEl.textContent = formatRupiah(grandTotal);
     }
 
     function toggleCart() {
-      document.getElementById("cart-drawer").classList.toggle("open");
-      document.getElementById("cart-backdrop").classList.toggle("open");
+      const overlay = document.getElementById("cart-overlay");
+      const drawer = document.getElementById("cart-drawer");
+      overlay.classList.toggle("hidden");
+      drawer.classList.toggle("translate-x-full");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      setTimeout(() => toast.classList.add("opacity-0"), 2000);
     }
 
     function checkoutWhatsApp() {
-      if (!cart.length) return showToast("Keranjang masih kosong");
+      if (cart.length === 0) {
+        showToast("Keranjang masih kosong!");
+        return;
+      }
       const note = document.getElementById("customer-note").value.trim();
-      let grand = 0;
-      const lines = [`Halo *${STORE_CONFIG.name}*, saya mau estimasi paket mezzanine:`, ""];
-      cart.forEach((item, i) => {
-        const p = PRODUCTS.find(x => x.id === item.id);
-        if (!p) return;
-        const sub = p.price * item.qty;
-        grand += sub;
-        lines.push(`${i + 1}. *${p.name}* (${item.qty} ${p.unit}) = ${rupiah(sub)}`);
+      let grandTotal = 0;
+      let lines = [
+        `Halo *${STORE_CONFIG.name}*, saya ingin konsultasi & estimasi paket mezzanine berikut:`,
+        ""
+      ];
+
+      cart.forEach((item, index) => {
+        const product = PRODUCTS.find(p => p.id === item.id);
+        if (!product) return;
+        const subtotal = product.price * item.qty;
+        grandTotal += subtotal;
+        lines.push(`${index + 1}. *${product.name}*`);
+        lines.push(`   Jumlah: ${item.qty} ${product.unit} x ${formatRupiah(product.price)} = ${formatRupiah(subtotal)}`);
       });
-      lines.push("", `*Total Estimasi: ${rupiah(grand)}*`);
-      if (note) lines.push(`Catatan: ${note}`);
-      window.open(`https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+
+      lines.push("");
+      lines.push(`*Total Estimasi: ${formatRupiah(grandTotal)}*`);
+      if (note) {
+        lines.push(`Catatan: ${note}`);
+      }
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
     }
 
-    document.getElementById("brand-name").textContent = STORE_CONFIG.name;
     renderFilters();
     renderProducts();
     renderCart();
